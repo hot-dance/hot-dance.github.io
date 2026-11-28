@@ -1,10 +1,10 @@
-This folder contains supplementary material for the submission
-"Reframing Music-Driven 2D Dance Pose Generation as Multi-Channel Image Generation":
+This folder contains supplementary material for the paper
+"EverybodyDance: Music-Driven Video Generation for Diverse Characters":
 
 - suppl.pdf:
   Supplementary PDF containing additional technical details.
 
 - videos/:
-  Folder containing supplementary qualitative videos.
+  Folder containing supplementary qualitative and ablation videos (S1 to S6).
   Please watch the videos **with audio enabled**.
   The dance quality is best judged together with the music rhythm.

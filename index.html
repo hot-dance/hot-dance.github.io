@@ -1,143 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<style>
-  .abstract-background {
-    background-color: #f8f9fa;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    line-height: 1.8;
-  }
-  .container.is-max-desktop {
-    max-width: 960px; /* 设置最大宽度，根据需要进行调整 */
-    margin: 0 auto; /* 居中显示 */
-    margin-bottom: 20px; /* 增加底部边距 */
-  }
-  
-  /* 图片样式优化 */
-  .framework-image {
-    display: block;
-    margin: 30px auto;
-    max-width: 100%;
-    height: auto;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-  }
-  
-  /* 视频容器样式 */
-  .video-container {
-    margin: 30px 0;
-  }
-  
-  .video-container video {
-    width: 100%;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  /* 视频标题样式 */
-  .video-title {
-    margin-top: 10px;
-    margin-bottom: 20px;
-    font-size: 0.9rem;
-    color: #666;
-  }
-  
-  /* Section 标题样式 */
-  .section-title {
-    margin-bottom: 30px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #e0e0e0;
-  }
-  
-  /* 视频网格布局 */
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    margin: 30px 0;
-  }
-  
-  /* Section 间距优化 */
-  section.section {
-    padding: 60px 1.5rem;
-  }
-  
-  /* 标题悬停效果 */
-  .title.is-3:hover {
-    color: #3273dc;
-    transition: color 0.3s ease;
-  }
-  
-  /* 按钮组优化 */
-  .publication-links {
-    margin-top: 20px;
-  }
-  
-  .publication-links .button {
-    margin: 5px;
-  }
-  
-  /* BibTeX 样式 */
-  .bibtex-container {
-    background-color: #f5f5f5;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 20px;
-    margin: 20px 0;
-    font-family: 'Courier New', monospace;
-    font-size: 0.9rem;
-    overflow-x: auto;
-  }
-  
-  .bibtex-container pre {
-    margin: 0;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-  }
-  
-  /* 响应式优化 */
-  @media screen and (max-width: 768px) {
-    .framework-image {
-      margin: 20px auto;
-    }
-    
-    .video-container {
-      margin: 20px 0;
-    }
-    
-    section.section {
-      padding: 40px 1rem;
-    }
-    
-    .bibtex-container {
-      font-size: 0.8rem;
-      padding: 15px;
-    }
-  }
-</style>
-
   <meta charset="utf-8">
   <meta name="description"
-        content="Deformable Neural Radiance Fields creates free-viewpoint portraits (nerfies) from casually captured videos.">
-  <meta name="keywords" content="Nerfies, D-NeRF, NeRF">
+        content="EverybodyDance: Music-Driven Video Generation for Diverse Characters">
+  <meta name="keywords" content="EverybodyDance, Music-Driven Video Generation, Dance Generation, Trajectory Image, Pose-Conditioned Video Generation">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reframing Music-Driven 2D Dance Pose Generation as Multi-Channel Image Generation</title>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
+  <title>EverybodyDance: Music-Driven Video Generation for Diverse Characters</title>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
@@ -156,460 +25,582 @@
   <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      color: #2b2d42;
+      background-color: #ffffff;
+    }
+
+    .container.is-max-desktop {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .container.is-max-widescreen {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero-header {
+      padding-top: 3rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .publication-title {
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 1rem !important;
+    }
+
+    .title-icon {
+      width: 1.55em;
+      height: 1.55em;
+      vertical-align: -0.28em;
+      margin-right: 0.12em;
+      display: inline-block;
+    }
+
+    .publication-authors {
+      font-family: 'Google Sans', sans-serif;
+      margin-bottom: 0.4rem;
+    }
+
+    .author-block {
+      display: inline-block;
+      margin: 0 6px;
+    }
+
+    .publication-links {
+      margin-top: 1.2rem;
+    }
+
+    .publication-links .button {
+      margin: 4px 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .audio-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef4ff;
+      color: #1d4ed8;
+      border: 1px solid #c7d9fe;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    section.section {
+      padding: 2.8rem 1.5rem;
+    }
+
+    .section-alt {
+      background-color: #f8f9fb;
+    }
+
+    .section-title {
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 700;
+      margin-bottom: 0.75rem !important;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .section-desc {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+    }
+
+    .abstract-box {
+      background-color: #f8f9fa;
+      padding: 28px 32px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid #edf0f5;
+      line-height: 1.8;
+      font-size: 1.02rem;
+    }
+
+    .framework-image {
+      display: block;
+      margin: 20px auto;
+      max-width: 100%;
+      height: auto;
+      background: #fff;
+      padding: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      border: 1px solid #eaeaea;
+    }
+
+    .framework-caption {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #4a5568;
+      line-height: 1.65;
+    }
+
+    /* Video cards */
+    .video-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .video-card {
+      background: #ffffff;
+      border: 1px solid #e6e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .video-grid-2col .video-card {
+      margin-bottom: 0;
+    }
+
+    .video-card video {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .video-caption {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #4a5568;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .video-tag {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .bibtex-container {
+      background-color: #f5f6f8;
+      border: 1px solid #dde1e7;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 20px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+    }
+
+    .bibtex-container pre {
+      margin: 0;
+      background: transparent;
+      padding: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    @media screen and (max-width: 768px) {
+      .video-grid-2col {
+        grid-template-columns: 1fr;
+      }
+      section.section {
+        padding: 2rem 1rem;
+      }
+      .abstract-box {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<nav class="navbar" role="navigation" aria-label="main navigation">
-  <div class="navbar-brand">
-    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-    </a>
-  </div>
-  
-<!--  
-  <div class="navbar-menu">
-    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="https://keunhong.com">
-      <span class="icon">
-          <i class="fas fa-home"></i>
-      </span>
-      </a>
-
-      <div class="navbar-item has-dropdown is-hoverable">
-        <a class="navbar-link">
-          More Research
-        </a>
-        <div class="navbar-dropdown">
-          <a class="navbar-item" href="https://hypernerf.github.io">
-            HyperNeRF
-          </a>
-          <a class="navbar-item" href="https://nerfies.github.io">
-            Nerfies
-          </a>
-          <a class="navbar-item" href="https://latentfusion.github.io">
-            LatentFusion
-          </a>
-          <a class="navbar-item" href="https://photoshape.github.io">
-            PhotoShape
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
--->  
-</nav>
-
-
-<section class="hero">
+<!-- Header: Title, Authors, Affiliation, Links -->
+<section class="hero hero-header">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">Reframing Music-Driven 2D Dance Pose Generation as Multi-Channel Image
-            Generation</h1>
-		  <p><b></b></p>
+          <h1 class="title is-2 publication-title">
+            <img src="./static/images/favicon.svg" alt="EverybodyDance Icon" class="title-icon">EverybodyDance: Music-Driven Video Generation for Diverse Characters
+          </h1>
 
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a href="">Yan Zhang</a><sup></sup>,</span>
-              <span class="author-block">
-                <a href="">Han Zou</a><sup></sup>,</span>
+              <a href="#">Yan Zhang</a><sup>*</sup>,
+            </span>
             <span class="author-block">
-              <a href="https://fenglincong.github.io/">Lincong Feng</a><sup></sup>,</span>
-              <span class="author-block">
-                <a href="">Cong Xie</a><sup></sup>,</span>
+              <a href="#">Han Zou</a><sup>*</sup>,
+            </span>
             <span class="author-block">
-                  <a href="">Ruiqi Yu</a><sup></sup>,</span>
+              <a href="#">Cong Xie</a>,
+            </span>
             <span class="author-block">
-                    <a href="">Zhenpeng Zhan</a><sup></sup>,</span>
+              <a href="https://fenglincong.github.io/">Lincong Feng</a>,
+            </span>
+            <span class="author-block">
+              <a href="#">Ruiqi Yu</a>,
+            </span>
+            <span class="author-block">
+              <a href="#">Zhenpeng Zhan</a>
+            </span>
           </div>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup></sup>Global Business Unit, Baidu Inc.</span>
+            <span class="author-block">Baidu Inc.</span>
+          </div>
+          <div class="is-size-6" style="color: #666; margin-top: 2px;">
+            <span><sup>*</sup>Equal contribution</span>
           </div>
 
-
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2512.11720"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-
-
-
-              <!-- <span class="link-block">
-                <a href=""
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span>
-
-              <span class="link-block">
-                <a href=""
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="far fa-images"></i>
-                  </span>
-                  <span>Data</span>
-                  </a> -->
-            </div>
+          <div class="publication-links">
+            <span class="link-block">
+              <a href=""
+                 class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <i class="ai ai-arxiv"></i>
+                </span>
+                <span>arXiv</span>
+              </a>
+            </span>
           </div>
-		  
-  
+
+          <div>
+            <span class="audio-notice">
+              <i class="fas fa-volume-up"></i>
+              Please watch the videos with audio enabled.
+            </span>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- Video S1 & S2: Main Demonstrations -->
+<section class="section section-alt" id="demos">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title has-text-centered">
+      Video S1: EverybodyDance Results for Diverse Characters
+    </h2>
 
+    <div class="video-grid-2col">
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline preload="metadata">
+          <source src="./suppl/videos/S1_01.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">
+          <span class="video-tag">S1_01</span>
+          <strong>Anime Character</strong>
+        </p>
+      </div>
 
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline preload="metadata">
+          <source src="./suppl/videos/S1_02.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">
+          <span class="video-tag">S1_02</span>
+          <strong>Anime Character</strong>
+        </p>
+      </div>
 
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline preload="metadata">
+          <source src="./suppl/videos/S1_03.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">
+          <span class="video-tag">S1_03</span>
+          <strong>Line-Art Character</strong>
+        </p>
+      </div>
 
-<section class="section">
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline preload="metadata">
+          <source src="./suppl/videos/S1_04.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">
+          <span class="video-tag">S1_04</span>
+          <strong>Realistic Human</strong>
+        </p>
+      </div>
+
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline preload="metadata">
+          <source src="./suppl/videos/S1_05.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">
+          <span class="video-tag">S1_05</span>
+          <strong>Realistic Human</strong>
+        </p>
+      </div>
+
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline preload="metadata">
+          <source src="./suppl/videos/S1_06.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">
+          <span class="video-tag">S1_06</span>
+          <strong>Anime Character</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- Video S2 -->
+    <div style="margin-top: 3.5rem;">
+      <h2 class="title is-3 section-title has-text-centered">
+        Video S2: A Dance Result Using a Template Reference Skeleton
+      </h2>
+      <div class="columns is-centered" style="margin-top: 20px;">
+        <div class="column is-8">
+          <div class="video-card" style="margin-bottom: 0;">
+            <video controls autoplay muted loop playsinline preload="metadata">
+              <source src="./suppl/videos/S2.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">
+              <span class="video-tag">S2</span>
+              <strong>Template Reference Skeleton</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract & Methodology Figure -->
+<section class="section" id="abstract">
   <div class="container is-max-desktop">
-    <!-- Abstract. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified abstract-background">
+    <div class="columns is-centered">
+      <div class="column is-11">
+        <h2 class="title is-3 section-title has-text-centered">Abstract</h2>
+        <div class="content has-text-justified abstract-box">
           <p>
-            Recent pose-to-video models can translate 2D pose sequences into photorealistic, identity-preserving dance videos, so the key challenge is to generate temporally coherent, rhythm-aligned 2D poses from music, especially under complex, high-variance in-the-wild distributions. We address this by reframing music-to-dance generation as a music-token-conditioned multi-channel image synthesis problem: 2D pose sequences are encoded as one-hot images, compressed by a pretrained image VAE, and modeled with a DiT-style backbone, allowing us to inherit architectural and training advances from modern text-to-image models and better capture high-variance 2D pose distributions. On top of this formulation, we introduce (i) a time-shared temporal indexing scheme that explicitly synchronizes music tokens and pose latents over time and (ii) a reference-pose conditioning strategy that preserves subject-specific body proportions and on-screen scale while enabling long-horizon segment-and-stitch generation. Experiments on a large in-the-wild 2D dance corpus and the calibrated AIST++2D benchmark show consistent improvements over representative music-to-dance methods in pose- and video-space metrics and human preference, and ablations validate the contributions of the representation, temporal indexing, and reference conditioning.
+            Generating a dance video from music and a single reference image requires natural, music-responsive dancing and coherent appearance over time. Extending this beyond realistic humans is difficult because paired music–dance videos of stylized characters are scarce. We present <strong>EverybodyDance</strong>, a modular framework that connects music-conditioned keypoint-sequence generation with a pretrained pose-conditioned video generation model through an explicit 2D keypoint interface. Because 2D keypoints decouple body pose from visual texture and rendering style, the first stage can learn music–dance relationships solely from in-the-wild real-human videos, while the video generation model renders diverse characters and accommodates moderate differences in body proportions. To generate reliable keypoint sequences, we encode each coordinate along a spatial-bin axis and stack the encodings over time, turning keypoint-sequence generation into music-conditioned trajectory-image synthesis, analogous to text-to-image generation. A trajectory-image VAE trained from scratch classifies each coordinate over spatial bins plus a null class, recovering both locations and missing landmarks. A flow Transformer generates its latents, conditioned on music tokens that share temporal indices with the trajectory and on the separately encoded reference pose. On references spanning realistic humans, anime characters, and anthropomorphic animals, EverybodyDance achieves higher video-level scores and user preference than X-Dancer, MusicInfuser, and Wan-Dancer, including X-Dancer paired with the same pose-conditioned video generation model.
           </p>
         </div>
       </div>
     </div>
-    <!--/ Abstract. -->
 
-    <!-- Paper video. -->
-    <!--/ Paper video. -->
+    <div style="margin-top: 3rem;">
+      <h2 class="title is-3 section-title has-text-centered">Method Overview</h2>
+      <img src="./suppl/videos/framework.png" alt="Overview of EverybodyDance" class="framework-image">
+      <p class="has-text-justified framework-caption">
+        <strong>Overview of EverybodyDance.</strong>
+        <strong>Upper left:</strong> trajectory-image construction from per-axis one-hot spatial bins (zero vectors for missing axes).
+        <strong>Upper right:</strong> flow training, where clean reference latents are prepended in time to noisy target latents and each music token is aligned with one latent time step; the VAE and music encoder are frozen.
+        <strong>Bottom:</strong> inference, where decoded keypoint sequences and the reference image drive a fixed, pretrained pose-conditioned video generation model.
+      </p>
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="container is-max-desktop">
-    <!-- Framework. -->
-    <h2 class="title is-3 section-title">Methodology</h2>
+<!-- Video S3: Comparison with Baselines -->
+<section class="section section-alt" id="comparison-s3">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title has-text-centered">
+      Video S3: Side-by-Side Comparison with X-Dancer, MusicInfuser, and Wan-Dancer
+    </h2>
 
-    <!-- Insert Image -->
-    <img src="./suppl/videos/framework.png" alt="Framework Image" class="framework-image">
+    <div class="video-card" style="margin-top: 20px;">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S3_01.mp4" type="video/mp4">
+      </video>
+      <p class="video-caption">
+        <span class="video-tag">S3_01</span>
+        Comparison on a <strong>Line-Art Character</strong>
+      </p>
+    </div>
 
-    <!-- Overview of MetaDreamer -->
-    <p class="has-text-centered" style="margin-top: 20px; font-size: 1rem; color: #555;">
-      <strong>Overview architecture.</strong> Left: Illustration of One-Hot encoding of 2D poses. Right: Overall Pipeline.
-    </p>
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S3_02.mp4" type="video/mp4">
+      </video>
+      <p class="video-caption">
+        <span class="video-tag">S3_02</span>
+        Comparison on an <strong>Anime Character</strong>
+      </p>
+    </div>
+
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S3_03.mp4" type="video/mp4">
+      </video>
+      <p class="video-caption">
+        <span class="video-tag">S3_03</span>
+        Comparison on a <strong>Realistic Human</strong>
+      </p>
+    </div>
+
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S3_04.mp4" type="video/mp4">
+      </video>
+      <p class="video-caption">
+        <span class="video-tag">S3_04</span>
+        Comparison on a <strong>Stylized Character</strong>
+      </p>
+    </div>
+
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S3_05.mp4" type="video/mp4">
+      </video>
+      <p class="video-caption">
+        <span class="video-tag">S3_05</span>
+        Comparison on an <strong>Anthropomorphic Animal</strong>
+      </p>
+    </div>
   </div>
 </section>
 
-
-<!-- <section class="hero teaser">
-  <div class="container is-max-desktop">
-  <h2 class="title is-3">Demo</h2>
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/it30000.mp4"
-                type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-		An orange motorcycle is shown at close range
-      </h2>
-    </div>
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/metadreamer/car.mp4"
-                type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        a small white car
-      </h2>
-    </div>
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/metadreamer/broccoli.mp4"
-                type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        A broccoli
-      </h2>
-    </div>
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/metadreamer/rotted.mp4"
-                type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        A rotted car
-      </h2>
-    </div>
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/metadreamer/sandwish.mp4"
-                type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        A sandwich with meat,_vegetables, peppers, and lettuce
-      </h2>
-    </div>
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/tie.mp4"
-                type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        A tie
-      </h2>
-    </div>
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/it30000.mp4"
-                type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        A sandwich with meat,_vegetables, peppers, and lettuce
-      </h2>
-    </div>
-	
-	
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./static/videos/metadreamer/black_car.mp4"
-                type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        A sandwich with meat,_vegetables, peppers, and lettuce
-      </h2>
-    </div>
-	</div>
-  </div>
-</section> -->
-
-
-
-<section class="section" style="width: 100%;">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title has-text-centered">Supplementary Videos</h2>
-    <p class="has-text-centered" style="margin-bottom: 40px; color: #666;">
-      Additional experimental results and demonstrations
+<!-- Video S4: Comparison with X-Dancer† -->
+<section class="section" id="comparison-s4">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title has-text-centered">
+      Video S4: Comparison with X-Dancer<sup>&dagger;</sup>
+    </h2>
+    <p class="has-text-centered section-desc">
+      Comparison with X-Dancer<sup>&dagger;</sup>, which uses the same SCAIL model and inference settings as EverybodyDance.
     </p>
 
-    <div class="video-container">
-    <video controls autoplay muted loop>
-      <source src="./suppl/videos/S0_2Dvs3D-0.mp4" type="video/mp4">
-    </video>
-      <h3 class="subtitle has-text-centered video-title">S0_2Dvs3D-0.mp4</h3>
-    </div>
-
-    <div class="video-container">
-      <video controls autoplay muted loop>
-        <source src="./suppl/videos/S0_2Dvs3D-1.mp4" type="video/mp4">
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S4_01.mp4" type="video/mp4">
       </video>
-      <h3 class="subtitle has-text-centered video-title">S0_2Dvs3D-1.mp4</h3>
+      <p class="video-caption">
+        <span class="video-tag">S4_01</span>
+        Comparison on a <strong>Line-Art Character</strong>
+      </p>
     </div>
 
-    <div class="video-container">
-      <video controls autoplay muted loop>
-        <source src="./suppl/videos/S0_2Dvs3D-2.mp4" type="video/mp4">
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S4_02.mp4" type="video/mp4">
       </video>
-      <h3 class="subtitle has-text-centered video-title">S0_2Dvs3D-2.mp4</h3>
+      <p class="video-caption">
+        <span class="video-tag">S4_02</span>
+        Comparison on an <strong>Anime Character</strong>
+      </p>
     </div>
 
-    <div class="video-container">
-      <video controls autoplay muted loop>
-        <source src="./suppl/videos/S1_tempo-shift.mp4" type="video/mp4">
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S4_03.mp4" type="video/mp4">
       </video>
-      <h3 class="subtitle has-text-centered video-title">S1_tempo-shift.mp4</h3>
+      <p class="video-caption">
+        <span class="video-tag">S4_03</span>
+        Comparison on a <strong>Realistic Human</strong>
+      </p>
     </div>
 
-    <div class="video-container">
-      <video controls autoplay muted loop>
-        <source src="./suppl/videos/S2_tempo-scaling-fast.mp4" type="video/mp4">
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S4_04.mp4" type="video/mp4">
       </video>
-      <h3 class="subtitle has-text-centered video-title">S2_tempo-scaling-fast.mp4</h3>
+      <p class="video-caption">
+        <span class="video-tag">S4_04</span>
+        Comparison on a <strong>Stylized Character</strong>
+      </p>
     </div>
 
-    <div class="video-container">
-    <video controls autoplay muted loop>
-        <source src="./suppl/videos/S2_tempo-scaling-slow.mp4" type="video/mp4">
-    </video>
-      <h3 class="subtitle has-text-centered video-title">S2_tempo-scaling-slow.mp4</h3>
-    </div>
-
-
-
-    <div class="video-container">
-  <video controls autoplay muted loop>
-    <source src="./suppl/videos/S3_diversity-seeds.mp4" type="video/mp4">
-  </video>
-      <h3 class="subtitle has-text-centered video-title">S3_diversity-seeds.mp4</h3>
-    </div>
-
-    <div class="columns is-centered" style="margin-top: 20px; margin-bottom: 20px;">
-      <div class="column is-half">
-        <div class="video-container">
-          <video controls autoplay muted loop style="width: 100%;">
-    <source src="./suppl/videos/S4_camera-motion-0.mp4" type="video/mp4">
-  </video>
-          <h3 class="subtitle has-text-centered video-title">S4_camera-motion-0.mp4</h3>
-        </div>
-      </div>
-      <div class="column is-half">
-        <div class="video-container">
-          <video controls autoplay muted loop style="width: 100%;">
-  <source src="./suppl/videos/S4_camera-motion-1.mp4" type="video/mp4">
-</video>
-          <h3 class="subtitle has-text-centered video-title">S4_camera-motion-1.mp4</h3>
-        </div>
-      </div>
-    </div>
-	
-    <div class="video-container">
-    <video controls autoplay muted loop>
-      <source src="./suppl/videos/S5_more-0.mp4" type="video/mp4">
-    </video>
-      <h3 class="subtitle has-text-centered video-title">S5_more-0.mp4</h3>
-    </div>
-
-    <div class="video-container">
-    <video controls autoplay muted loop>
-      <source src="./suppl/videos/S5_more-1.mp4" type="video/mp4">
-    </video>
-      <h3 class="subtitle has-text-centered video-title">S5_more-1.mp4</h3>
-    </div>
-    
-    <div class="video-container">
-	<video controls autoplay muted loop>
-      <source src="./suppl/videos/S5_more-2.mp4" type="video/mp4">
-    </video>
-      <h3 class="subtitle has-text-centered video-title">S5_more-2.mp4</h3>
-    </div>
-    <div class="columns is-centered" style="margin-top: 20px; margin-bottom: 20px;">
-      <div class="column is-half">
-        <div class="video-container">
-          <video controls autoplay muted loop style="width: 100%;">
-            <source src="./suppl/videos/S6_hand-0.mp4" type="video/mp4">
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S4_05.mp4" type="video/mp4">
       </video>
-          <h3 class="subtitle has-text-centered video-title">S6_hand-0.mp4</h3>
+      <p class="video-caption">
+        <span class="video-tag">S4_05</span>
+        Comparison on an <strong>Anthropomorphic Animal</strong>
+      </p>
+    </div>
   </div>
-      </div>
-      <div class="column is-half">
-        <div class="video-container">
-          <video controls autoplay muted loop style="width: 100%;">
-            <source src="./suppl/videos/S6_hand-1.mp4" type="video/mp4">
+</section>
+
+<!-- Video S5 & S6: Ablation Studies -->
+<section class="section section-alt" id="ablations">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title has-text-centered">
+      Video S5: Ablation of Coordinate-Based Generation
+    </h2>
+    <p class="has-text-centered section-desc">
+      Ablation of coordinate-based generation: Raw Coordinates and Raw Coordinates + VAE.
+    </p>
+
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S5_vs_Raw.mp4" type="video/mp4">
+      </video>
+      <p class="video-caption">
+        <span class="video-tag">S5_vs_Raw</span>
+        <strong>Raw Coordinates</strong>
+      </p>
+    </div>
+
+    <div class="video-card">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="./suppl/videos/S5_vs_Raw+VAE.mp4" type="video/mp4">
+      </video>
+      <p class="video-caption">
+        <span class="video-tag">S5_vs_Raw+VAE</span>
+        <strong>Raw Coordinates + VAE</strong>
+      </p>
+    </div>
+
+    <div style="margin-top: 3.5rem;">
+      <h2 class="title is-3 section-title has-text-centered">
+        Video S6: Ablation of Temporal Alignment
+      </h2>
+      <p class="has-text-centered section-desc">
+        Ablation of temporal alignment: T2I RoPE.
+      </p>
+
+      <div class="video-card" style="margin-bottom: 0;">
+        <video controls muted loop playsinline preload="metadata">
+          <source src="./suppl/videos/S6.mp4" type="video/mp4">
         </video>
-          <h3 class="subtitle has-text-centered video-title">S6_hand-1.mp4</h3>
+        <p class="video-caption">
+          <span class="video-tag">S6</span>
+          <strong>T2I RoPE</strong>
+        </p>
       </div>
-      </div>
-    </div>
-    <div class="video-container">
-      <video controls autoplay muted loop>
-        <source src="./suppl/videos/S7_ablation-1.mp4" type="video/mp4">
-      </video>
-      <h3 class="subtitle has-text-centered video-title">S7_ablation-1.mp4</h3>
-    </div>
-
-    <div class="video-container">
-      <video controls autoplay muted loop>
-        <source src="./suppl/videos/S7_ablation-2.mp4" type="video/mp4">
-      </video>
-      <h3 class="subtitle has-text-centered video-title">S7_ablation-2.mp4</h3>
-    </div>
-
-    <div class="video-container">
-      <video controls autoplay muted loop>
-        <source src="./suppl/videos/S7_ablation-3.mp4" type="video/mp4">
-      </video>
-      <h3 class="subtitle has-text-centered video-title">S7_ablation-3.mp4</h3>
-    </div>
-
-
-
     </div>
   </div>
-  <br>
-
 </section>
 
-
-
-
-
-
-
-
-
-	
-	
-
-
-
-	
-
-
-
-
-
-
-
-
-
-
-</section>
-
-
-
-
-
-
-<section class="section">
+<!-- Citation -->
+<section class="section" id="citation">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Citation</h2>
-    <p class="has-text-centered" style="margin-bottom: 20px; color: #666;">
-      If you find our work useful, please cite:
-    </p>
     <div class="bibtex-container">
-      <pre>@misc{zhang2025reframingmusicdriven2ddance,
-      title={Reframing Music-Driven 2D Dance Pose Generation as Multi-Channel Image Generation}, 
-      author={Yan Zhang and Han Zou and Lincong Feng and Cong Xie and Ruiqi Yu and Zhenpeng Zhan},
-      year={2025},
-      eprint={2512.11720},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-}</pre>
+      <pre></pre>
     </div>
   </div>
 </section>
 
 <footer class="footer">
   <div class="container">
-    <div class="content has-text-centered">
-    </div>
     <div class="columns is-centered">
       <div class="column is-8">
-        <div class="content">
+        <div class="content has-text-centered">
           <p>
             This website is licensed under a <a rel="license"
                                                 href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
             Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-          <p>
-            This means you are free to borrow the <a
-              href="https://github.com/nerfies/nerfies.github.io">source code</a> of this website,
-            we just ask that you link back to this page in the footer.
-            Please remember to remove the analytics code included in the header of the website which
-            you do not want on your website.
+            Template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
           </p>
         </div>
       </div>
